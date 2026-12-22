@@ -1,0 +1,13 @@
+pub component About:
+    title = "About"
+    box:
+        gap = 12
+        heading:
+            size = 1
+            content = "About"
+        end
+        paragraph:
+            content = "Every file in pages/ is a route. Shared pieces live in components/, shared state in stores/."
+        end
+    end
+end

@@ -1,0 +1,19 @@
+[package]
+name = "front-end"
+version = "0.1.0"
+salam = ">=0.7.6"
+
+[project]
+type = "dsl"
+platforms = ["web", "android", "ios", "linux", "macos", "windows"]
+web = "ssr"
+
+[web]
+router = "history"
+
+[app]
+id = "app.frontend"
+name = "front-end"
+version = "0.1.0"
+
+[dependencies]

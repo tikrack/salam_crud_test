@@ -1,0 +1,13 @@
+pub component Hello:
+    title = "Hello"
+    reply := load(Greeting("Salam"))
+    if reply.loading:
+        paragraph: content = "Loading" end
+    end
+    if reply.ready:
+        paragraph: content = reply.value end
+    end
+    if reply.error != "":
+        paragraph: content = reply.error end
+    end
+end

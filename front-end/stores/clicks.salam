@@ -1,0 +1,5 @@
+mut clicks := 0
+
+pub func AddClick():
+    clicks++
+end

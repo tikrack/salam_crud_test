@@ -1,0 +1,3 @@
+server func Greeting(name: str): str:
+    ret "Hello, " + name + "! This text was made on the server."
+end

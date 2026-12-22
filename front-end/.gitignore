@@ -1,0 +1,8 @@
+.salam-build/
+/front-end
+/front-end.exe
+/dist/
+/build/
+/index.html
+/index.css
+/index.js

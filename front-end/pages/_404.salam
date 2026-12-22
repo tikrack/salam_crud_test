@@ -1,0 +1,14 @@
+pub component Missing:
+    title = "Not found"
+    box:
+        gap = 12
+        heading:
+            size = 1
+            content = "Page not found"
+        end
+        link:
+            to = "/"
+            content = "Back to the home page"
+        end
+    end
+end

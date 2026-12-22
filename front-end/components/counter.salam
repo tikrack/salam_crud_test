@@ -1,0 +1,6 @@
+pub component Counter:
+    button:
+        click = (): AddClick() end
+        content = "Clicked " + clicks + " times"
+    end
+end

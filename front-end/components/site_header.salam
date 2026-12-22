@@ -1,0 +1,24 @@
+pub component SiteHeader:
+    header:
+        layout = "row"
+        align = "center"
+        gap = 20
+        padding = 16, 24
+        border bottom = 1, "solid", "#e5e7eb"
+        link:
+            to = "/"
+            font weight = 700
+            decoration = "none"
+            content = "My App"
+        end
+        link:
+            to = "/about"
+            decoration = "none"
+            content = "About"
+        end
+        span:
+            margin = 0, 0, 0, "auto"
+            content = "Clicks: " + clicks
+        end
+    end
+end
