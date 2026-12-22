@@ -1,0 +1,29 @@
+import testing
+
+func test_create_user():
+    res := api.Call("POST", "/users", `{"name": "Sara", "email": "sara@example.com", "password": "salam-salam-1"}`, "en")
+    testing.AssertEqInt(res.status, 201)
+end
+
+func test_missing_field():
+    res := api.Call("POST", "/users", `{"email": "sara@example.com", "password": "salam-salam-1"}`, "en")
+    testing.AssertEqInt(res.status, 422)
+    testing.AssertEqStr(res.Field("name").code, "required")
+end
+
+func test_bad_email():
+    res := api.Call("POST", "/users", `{"name": "Sara", "email": "sara", "password": "salam-salam-1"}`, "en")
+    testing.AssertEqInt(res.status, 422)
+    testing.AssertEqStr(res.Field("email").code, "format")
+end
+
+func test_unknown_user():
+    res := api.Call("GET", "/users/42", "", "en")
+    testing.AssertEqInt(res.status, 404)
+    testing.AssertEqStr(res.code, "user_not_found")
+end
+
+func test_delete_needs_login():
+    res := api.Call("DELETE", "/users/1", "", "en")
+    testing.AssertEqInt(res.status, 401)
+end

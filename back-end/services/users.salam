@@ -1,0 +1,58 @@
+import crypto
+import str
+
+func view(u: User): UserView:
+    ret UserView { id = u.id, name = u.name, email = u.email }
+end
+
+pub func Search(args: SearchUsers): api.Page<UserView>:
+    users := store.List(args.name)
+    mut page := api.Page {} as api.Page<UserView>
+    each u in users:
+        if page.items.Len() < args.limit and page.items.Len() < config.max_page:
+            page.items.Push(view(u))
+        end
+    end
+    page.total = users.Len() as i64
+    ret page
+end
+
+pub func Create(args: CreateUser): UserView throw:
+    if store.EmailTaken(args.email as str):
+        throw api.FieldError("email", "taken")
+    end
+    ret view(store.Insert(args.name as str, args.email as str, args.password as str))
+end
+
+pub func Find(id: UserId): UserView throw:
+    mut u := User {}
+    if not store.Find(id, u):
+        throw api.Fail(404, "user_not_found")
+    end
+    ret view(u)
+end
+
+pub func Remove(me: Session, id: UserId) throw:
+    if me.user != id:
+        throw api.Fail(403, "forbidden")
+    end
+    if not store.Remove(id):
+        throw api.Fail(404, "user_not_found")
+    end
+end
+
+pub func Login(args: Login): SessionView throw:
+    mut u := User {}
+    if not store.FindByEmail(args.email as str, u) or not crypto.VerifyPassword(args.password, u.password_hash):
+        throw api.Fail(401, "wrong_login")
+    end
+    ret SessionView { token = store.NewSession(u.id) }
+end
+
+pub func SessionFromToken(header: str): Session throw:
+    mut user := 0
+    if not str.StartsWith(header, "Bearer ") or not store.SessionUser(str.TrimPrefix(header, "Bearer "), user):
+        throw api.Fail(401, "unauthorized")
+    end
+    ret Session { user = user }
+end

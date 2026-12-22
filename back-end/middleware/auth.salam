@@ -1,0 +1,3 @@
+pub func Guard(req: Request): Session throw:
+    ret try services.SessionFromToken(req.Header("Authorization"))
+end

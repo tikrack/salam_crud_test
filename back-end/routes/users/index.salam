@@ -1,0 +1,10 @@
+pub func Get(req: Request): api.Page<UserView> throw:
+    args := try req.Input() as SearchUsers
+    ret services.Search(args)
+end
+
+pub func Post(req: Request): UserView throw:
+    args := try req.Input() as CreateUser
+    req.SetStatus(201)
+    ret try services.Create(args)
+end

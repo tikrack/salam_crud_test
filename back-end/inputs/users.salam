@@ -1,0 +1,20 @@
+pub struct UserRef:
+    pub id: UserId
+end
+
+pub struct CreateUser:
+    pub name: Name
+    pub email: Email
+    pub age: int = 18
+    pub password: Password
+end
+
+pub struct SearchUsers:
+    pub use api.Paging
+    pub name: str = ""
+end
+
+pub struct Login:
+    pub email: Email
+    pub password: str
+end

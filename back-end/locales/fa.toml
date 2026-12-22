@@ -1,0 +1,12 @@
+[messages]
+taken = "این ایمیل پیش‌تر ثبت شده است"
+"error.user_not_found" = "کاربری با این شناسه نیست"
+"error.wrong_login" = "ایمیل یا گذرواژه درست نیست"
+"error.forbidden" = "فقط حساب خودتان را می‌توانید حذف کنید"
+
+[labels]
+"CreateUser.name" = "نام"
+"CreateUser.email" = "ایمیل"
+"CreateUser.password" = "گذرواژه"
+"Login.email" = "ایمیل"
+"Login.password" = "گذرواژه"

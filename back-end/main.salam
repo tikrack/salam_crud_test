@@ -1,0 +1,11 @@
+pub func Start():
+    store.Open()
+end
+
+pub func Ready(): bool:
+    ret store.IsOpen()
+end
+
+pub func Stop():
+    store.Close()
+end

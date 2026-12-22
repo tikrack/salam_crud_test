@@ -1,0 +1,117 @@
+import str
+import sync
+import crypto
+
+mut g_lock := sync.Mutex {}
+mut g_users := Vector {} as Vector<User>
+mut g_next := 1
+mut g_sessions := HashMap {} as HashMap<str, int>
+mut g_open := false
+
+pub func Open():
+    g_lock = sync.NewMutex()
+    g_open = true
+end
+
+pub func Close():
+    sync.Destroy(g_lock)
+    g_open = false
+end
+
+pub func IsOpen(): bool:
+    ret g_open
+end
+
+pub func List(name: str): Vector<User>:
+    mut out := Vector {} as Vector<User>
+    _l := sync.Lock(g_lock)
+    each u in g_users:
+        if name.Len() == 0 or u.name == name:
+            out.Push(u)
+        end
+    end
+    _u := sync.Unlock(g_lock)
+    ret out
+end
+
+pub func EmailTaken(email: str): bool:
+    mut taken := false
+    _l := sync.Lock(g_lock)
+    each u in g_users:
+        if u.email == email:
+            taken = true
+        end
+    end
+    _u := sync.Unlock(g_lock)
+    ret taken
+end
+
+pub func Insert(name: str, email: str, password: str): User:
+    _l := sync.Lock(g_lock)
+    u := User { id = g_next, name = str.Clone(name), email = str.Clone(email), password_hash = crypto.HashPassword(password) }
+    g_next++
+    g_users.Push(u)
+    _u := sync.Unlock(g_lock)
+    ret u
+end
+
+pub func Find(id: int, out &: User): bool:
+    mut found := false
+    _l := sync.Lock(g_lock)
+    each u in g_users:
+        if u.id == id:
+            out = u
+            found = true
+        end
+    end
+    _u := sync.Unlock(g_lock)
+    ret found
+end
+
+pub func Remove(id: int): bool:
+    mut found := false
+    _l := sync.Lock(g_lock)
+    mut kept := Vector {} as Vector<User>
+    each u in g_users:
+        if u.id == id:
+            found = true
+        else:
+            kept.Push(u)
+        end
+    end
+    g_users.Free()
+    g_users = kept
+    _u := sync.Unlock(g_lock)
+    ret found
+end
+
+pub func FindByEmail(email: str, out &: User): bool:
+    mut found := false
+    _l := sync.Lock(g_lock)
+    each u in g_users:
+        if u.email == email:
+            out = u
+            found = true
+        end
+    end
+    _u := sync.Unlock(g_lock)
+    ret found
+end
+
+pub func NewSession(user: int): str:
+    token := crypto.RandomToken(32)
+    _l := sync.Lock(g_lock)
+    g_sessions.Put(token, user)
+    _u := sync.Unlock(g_lock)
+    ret token
+end
+
+pub func SessionUser(token: str, out &: int): bool:
+    _l := sync.Lock(g_lock)
+    found := g_sessions.Has(token)
+    if found:
+        out = g_sessions.Get(token)
+    end
+    _u := sync.Unlock(g_lock)
+    ret found
+end

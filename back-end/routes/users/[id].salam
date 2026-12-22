@@ -1,0 +1,10 @@
+pub func Get(req: Request): UserView throw:
+    args := try req.Input() as UserRef
+    ret try services.Find(args.id)
+end
+
+pub func Delete(req: Request) throw:
+    args := try req.Input() as UserRef
+    me := req.Auth() as Session
+    try services.Remove(me, args.id)
+end

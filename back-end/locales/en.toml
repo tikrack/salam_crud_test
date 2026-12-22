@@ -1,0 +1,12 @@
+[messages]
+taken = "This email is already registered"
+"error.user_not_found" = "No user has this id"
+"error.wrong_login" = "The email or the password is wrong"
+"error.forbidden" = "You can only remove your own account"
+
+[labels]
+"CreateUser.name" = "Name"
+"CreateUser.email" = "Email"
+"CreateUser.password" = "Password"
+"Login.email" = "Email"
+"Login.password" = "Password"

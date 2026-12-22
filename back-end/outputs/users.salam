@@ -1,0 +1,9 @@
+pub struct UserView:
+    pub id: UserId
+    pub name: str
+    pub email: str
+end
+
+pub struct SessionView:
+    pub token: str
+end

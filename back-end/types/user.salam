@@ -1,0 +1,14 @@
+pub type UserId = int
+
+pub type Name: str
+    length = 1 to 80
+end
+
+pub type Email: str
+    format = "email"
+    length = 3 to 254
+end
+
+pub type Password: str
+    length = 12 to 128
+end

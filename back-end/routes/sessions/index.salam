@@ -1,0 +1,5 @@
+pub func Post(req: Request): SessionView throw:
+    args := try req.Input() as Login
+    req.SetStatus(201)
+    ret try services.Login(args)
+end
